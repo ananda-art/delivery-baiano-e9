@@ -5,7 +5,9 @@ pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
 ## Integrantes
 | Nome | Usuário no GitHub |
 |---|---|
-| | |
+|Ananda de Araújo Trindade|ananda-art|
+|Eros Tepes Santana|Tepes69|
+|Rafaela dos Santos Brito|rafaeladsbrito15-pixel|
 ## Como rodar
 Precisa do Node.js 26. Ainda não há código: o projeto começa na Sprint 1.
 ## Situação
