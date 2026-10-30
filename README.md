@@ -1,9 +1,9 @@
 # delivery-baiano-e9
 
-# BaianaJu
+# Baiana Jú
 Sistema de pedidos de um delivery de comida baiana: o cliente monta o
 pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
-## Regras da Dona Ju
+## Regras da Dona Jú
 - Pedido mínimo de R$ 30,00 nos itens, sem contar a taxa de entrega.
 - Cupom PRIMEIRA10: 10% de desconto nos itens, só na primeira compra.
 - Entrega só nos bairros atendidos, cada um com a sua taxa.
@@ -16,6 +16,8 @@ pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
 |Eros Tepes Santana|Tepes69|
 |Rafaela dos Santos Brito|rafaeladsbrito15-pixel|
 ## Como rodar
-Precisa do Node.js 26. Ainda não há código: o projeto começa na Sprint 1.
+1. Instale o Node.js 24 e confira com `node -v`.
+2. Clone o repositório: `git clone https://github.com/ananda-art/delivery-baiano-e9.git`
+3. Entre na pasta: `cd delivery-baiano-e9`
 ## Situação
 Sprint 1 - Cardápio no ar. Scrum Master: (Eros Tepes)
