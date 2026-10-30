@@ -1,6 +1,6 @@
 # delivery-baiano-e9
 
-# Dona Jú
+# BaianaJu
 Sistema de pedidos de um delivery de comida baiana: o cliente monta o
 pedido, a cozinha atualiza o status e a administradora cuida do cardápio.
 ## Regras da Dona Ju
