@@ -7,7 +7,7 @@ const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL
 
 const PRECO_ACARAJE = 1000;
 const PRECO_MOQUECA_DE_PEIXE = 6000;
-const PRECO_BOBO_DE_CAMARAO = 3500;
+const PRECO_BOBO_DE_CAMARAO = 3550;
 // O pedido: quantas unidades de cada prato
 const qtdAcaraje = 2;
 const qtdMoqueca = 1;
@@ -18,7 +18,11 @@ qtdBobo;
 console.log(`Itens: ${reais.format(subtotal / 100)}`);
 
 
-// taxa e total: integrante 2
+// Taxa de entrega e total (taxa fixa por enquanto; por bairro na Aula 8)
+const TAXA_ENTREGA = 600;
+const total = subtotal + TAXA_ENTREGA;
+console.log(`Taxa: ${reais.format(TAXA_ENTREGA / 100)}`);
+console.log(`Total: ${reais.format(total / 100)}`);
 
 
 
