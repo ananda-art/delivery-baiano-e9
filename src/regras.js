@@ -6,7 +6,11 @@ const PRECOS = [1000, 6000, 3550, 1350, 3000, 2800];
 const PEDIDO_MINIMO = 3000;
 // Soma preço vezes quantidade, prato por prato
 function calcularSubtotal(precos, qtds) {
-return 0; // integrante 1
+let subtotal = 0;
+for (let i = 0; i < precos.length; i++) {
+subtotal += precos[i] * qtds[i];
+}
+return subtotal;
 }
 // Taxa de entrega pelo bairro; 0 quer dizer que não entregamos lá
 function calcularTaxa(bairro) {
@@ -48,9 +52,20 @@ function motivoDaRecusa(pedido) {
 } // integrante 3
 
 // Total: itens, menos o desconto, mais a taxa de entrega
+
+
 function calcularTotal(pedido) {
-return 0; // integrante 1
+const subtotal = calcularSubtotal(PRECOS, pedido.qtds);
+const desconto = calcularDesconto(subtotal, pedido.cupom, pedido.primeiraCompra);
+const taxa = calcularTaxa(pedido.bairro);
+return subtotal - desconto + taxa;
 }
+
+const pedido = { qtds: [2, 1, 0, 0, 0, 1], bairro: "Barra", hora: 12, primeiraCompra:
+false, cupom: "" };
+pedido.bairro; // "Barra"
+pedido.qtds; // [2, 1, 0, 0, 0, 1]
+
 module.exports = {
 calcularSubtotal,
 calcularTaxa,
