@@ -80,4 +80,5 @@ dentroDoHorario,
 
 motivoDaRecusa,
 calcularTotal,
+PEDIDO_MINIMO,
 };
