@@ -1,8 +1,10 @@
 // src/calculo.js - mostra os pedidos na tela usando as regras do regras.js
 // Rodar na pasta do repositório: node src/calculo.js
-const regras = require("./regras.js");
-const { buscarProduto } = require("./dados/cardapio.js");
+import * as regras from "../regras.js";
+import { buscarProduto } from "./dados/cardapio.js";
+
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
 function mostrarPedido(pedido) {
     console.log(`${pedido.bairro}, ${pedido.hora}h`);
     for (const item of pedido.itens) {

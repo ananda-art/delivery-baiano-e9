@@ -1,6 +1,5 @@
 // src/dados/cardapio.js - o cardápio da Dona Ju como array de objetos
 // preco em centavos; estoque: quantos tem hoje; ativo: aparece no cardápio hoje
-
 const CARDAPIO = [
 { id: 1, nome: "Acarajé", preco: 1000, estoque: 30, ativo: true },
 { id: 2, nome: "Moqueca de peixe", preco: 6000, estoque: 20, ativo: true },
@@ -17,4 +16,4 @@ return CARDAPIO.find((produto) => produto.id === id);
 function listarAtivos() {
 return CARDAPIO.filter((produto) => produto.ativo);
 }
-module.exports = { CARDAPIO, buscarProduto, listarAtivos };
+export { CARDAPIO, buscarProduto, listarAtivos };
