@@ -44,4 +44,5 @@ total() {
     return subtotal - desconto + regras.calcularTaxa(this.bairro);
     }
 }
-module.default = Pedido;
+
+export default Pedido;
