@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/ananda-art/delivery-baiano-e9/issues"
   },
-  "homepage": "https://github.com/ananda-art/delivery-baiano-e9#readme"
+  "homepage": "https://github.com/ananda-art/delivery-baiano-e9#readme",
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  }
 }

@@ -10,6 +10,7 @@ constructor(bairro, hora, cupom = "", primeiraCompra = false) {
     this.hora = hora;
     this.cupom = cupom;
     this.primeiraCompra = primeiraCompra;
+    this.criadoEm = new Date();
 }
 adicionarItem(produto, qtd) {
     if (!produto.temEstoque(qtd)) {
