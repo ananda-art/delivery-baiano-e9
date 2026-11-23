@@ -46,12 +46,12 @@ Rodado em 17/11/2026: `found 0 vulnerabilities`.
 Os pedidos ficam em data/pedidos.json (fora do Git: cada máquina tem os seus).
 node src/salvar-pedido.js # grava um pedido novo, com o próximo número
 node src/listar-pedidos.js # mostra os pedidos gravados
+node src/relatorios/exportarCsv.js # gera data/relatorio-pedidos.csv para abrir no Excel
 ## Testes manuais (Aula 14)
 | # | O que fiz | Esperado | Deu certo? |
 |---|---|---|---|
 | 1 | Apaguei a pasta data e rodei node src/listar-pedidos.js | 0 pedido(s) no arquivo | Sim |
 | 2 | node src/salvar-pedido.js | Pedido 1 gravado: 3 pratos, R$ 114,00 | Sim |
 | 3 | node src/salvar-pedido.js de novo | Pedido 2 gravado | Sim |
-| 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no
-arquivo, #1 e #2 | Sim |
+| 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no arquivo, #1 e #2 | Sim |
 | 5 | Busquei o pedido 99 | O pedido 99 não existe | Sim |
