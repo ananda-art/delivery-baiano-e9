@@ -40,5 +40,5 @@ await tentar("Pedido abaixo do mínimo", () => {
 await tentar("Preço negativo", () => new Produto(7, "Cocada grande", -800, 10));
 await tentar("Pedido 99", async () => {
     const pedido = await buscarPorId(99);
-    if (!pedido) throw new ErroNaoEncontrado("o pedido 99 não existe");
+    if (!pedido) throw new ErroNaoEncontrado("o pedido 99 não existe.");
 });
