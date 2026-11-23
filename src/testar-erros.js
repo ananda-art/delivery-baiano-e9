@@ -24,21 +24,21 @@ async function tentar(descricao, acao) {
 }
 
 
-const acaraje = new Produto(1, "Acarajé", 1200, 30);
+const acaraje = new Produto(1, "Acarajé", 1000, 30);
 
 
 await tentar("Pedido da Barra", () => {
-    const pedido = new Pedido("Rio vermelho", 12);
+    const pedido = new Pedido("Barra", 12);
     pedido.adicionarItem(acaraje, 3);
     pedido.total();
 });
 await tentar("Pedido abaixo do mínimo", () => {
-    const pedido = new Pedido("Barra", 12);
+    const pedido = new Pedido("Pituba", 12);
     pedido.adicionarItem(acaraje, 1);
     pedido.total();
 });
 await tentar("Preço negativo", () => new Produto(7, "Cocada grande", -800, 10));
 await tentar("Pedido 99", async () => {
     const pedido = await buscarPorId(99);
-    if (!pedido) throw new ErroNaoEncontrado("o pedido 99 não existe");
+    if (!pedido) throw new ErroNaoEncontrado("o pedido 99 não existe.");
 });
