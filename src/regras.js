@@ -51,7 +51,7 @@ export function motivoDaRecusa(pedido) {
         return "pedidos só das 11h às 22h";
     }
     if (subtotalDosItens(pedido.itens) < PEDIDO_MINIMO) {
-        return "abaixo do mínimo de R$ 30,00 em itens.";
+        return "abaixo do mínimo de R$ 30,00 em itens";
     }
     return "";
 }
