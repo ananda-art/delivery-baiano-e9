@@ -2,7 +2,7 @@
 // Dinheiro sempre em centavos inteiros.
 // Nenhuma função daqui escreve na tela: recebe dados e devolve um resultado.
 import { buscarProduto } from "./dados/cardapio.js";
-const PEDIDO_MINIMO = 3000;
+export const PEDIDO_MINIMO = 3000;
 // Soma preço vezes quantidade, prato por prato
 export function calcularSubtotal(precos, qtds) {
     let subtotal = 0;
