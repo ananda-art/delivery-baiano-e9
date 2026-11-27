@@ -32,8 +32,7 @@ VALUES (1, 1, 3, 1000);
 -- Pedido 2: Carlos, 1 Bobó e 2 Xinxim de galinha para Itapuã = 9150 + 900 = 10050
 INSERT INTO pedidos (cliente, telefone, bairro_id, endereco, forma_pagamento,
 subtotal_centavos, taxa_entrega_centavos, total_centavos, status)
-VALUES ('Carlos', '71988887777', 4, 'Rua do Farol, 200', 'dinheiro', 9150, 900, 10050, 'em
-preparo');
+VALUES ('Carlos', '71988887777', 4, 'Rua do Farol, 200', 'dinheiro', 9150, 900, 10050, 'em preparo');
 
 INSERT INTO itens_pedido (pedido_id, produto_id, quantidade, preco_unitario_centavos)
 
