@@ -31,7 +31,10 @@ Na pasta do repositório:
     node src/pedido-agora.js     # um pedido com a hora de agora
 
 ## Situação
-Sprint 1 - Cardápio no ar. Scrum Master: (Eros Tepes)
+| Sprint | Nome | Status | Scrum Master |
+|---|---|---|---|
+| Sprint 1 | Cardápio no ar | Concluída em 04/11/2026 | Eros Tepes |
+| Sprint 2 | Lógica e Integração | 05/11/2026 - em andamento | Ananda de Araújo |
 
 ## Como contribuir
 1. Atualize a main: `git switch main` e `git pull`.
@@ -77,5 +80,5 @@ Na máquina, precisa do PostgreSQL 16 ou mais novo e do pgAdmin 4.
 Para recomeçar do zero, rode o `schema.sql` e o `seed.sql` de novo.
 Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
 \c delivery
-\i 'D:/projetos/delivery-baiano-eN/db/schema.sql'
-\i 'D:/projetos/delivery-baiano-eN/db/seed.sql'
+\i 'D:/projetos/delivery-baiano-e9/db/schema.sql'
+\i 'D:/projetos/delivery-baiano-e9/db/seed.sql'
