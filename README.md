@@ -33,8 +33,8 @@ Na pasta do repositório:
 ## Situação
 | Sprint | Nome | Status | Scrum Master |
 |---|---|---|---|
-| Sprint 1 | Cardápio no ar | Concluída em 04/11/2026 | Eros Tepes |
-| Sprint 2 | Lógica e Integração | 05/11/2026 - em andamento | Ananda de Araújo |
+| 1 | Cardápio no ar | Concluída em 04/11/2026 | Eros Tepes |
+| 2 | Lógica e Integração | 05/11/2026 - em andamento | Ananda de Araújo |
 
 ## Como contribuir
 1. Atualize a main: `git switch main` e `git pull`.
