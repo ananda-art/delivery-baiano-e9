@@ -1,5 +1,9 @@
 # Requisições da API (Aula 16)
+
+Conferido de novo em 30/11, depois das camadas (Aula 20): as 11 deram o mesmo resultado.
+
 Ligar o servidor: `npm run api`. Testar em outro terminal, no Git Bash.
+
 | # | Requisição | Esperado | Deu certo? |
 |---|---|---|---|
 | 1 | `curl -i localhost:3000/produtos` | 200, os 5 pratos ativos | Sim |
@@ -13,7 +17,9 @@ Ligar o servidor: `npm run api`. Testar em outro terminal, no Git Bash.
 | 9 | `PATCH /pedidos/1/status` com "saiu para entrega" | 200, o pedido com o status novo | Sim |
 | 10 | `PATCH /pedidos/1/status` com "voando" | 400, status inválido | Sim |
 | 11 | `PATCH /pedidos/999/status` com "entregue" | 404, pedido 999 não existe | Sim |
+
 ## Os comandos completos
+
 ```bash
 curl -i -X POST localhost:3000/pedidos \
 -H "Content-Type: application/json" \
