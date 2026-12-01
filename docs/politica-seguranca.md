@@ -20,6 +20,7 @@ Equipe e9- versão de 01/12/2026
 
 ## 5. Dados dos clientes
 
+
 ## 6. Cópias de segurança
 
 ## 7. Se algo der errado
