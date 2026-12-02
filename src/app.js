@@ -4,7 +4,7 @@ import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
-import { ErroValidacao, ErroNaoEncontrado, ErroNaoAutenticado } from "./erros.js"; app.use(rotasAuth);
+import { ErroValidacao, ErroNaoEncontrado, ErroNaoAutenticado } from "./erros.js";
 
 
 const app = express();
