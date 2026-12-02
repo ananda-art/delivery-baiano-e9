@@ -10,12 +10,13 @@ Sistema de pedidos de um delivery de comida baiana: o cliente monta o pedido, a 
 - Pedidos das 11h às 22h.
 - Pagamento em dinheiro ou Pix, na entrega.
 
-## Integrantes
-| Nome | Usuário no GitHub |
-|---|---|
-|Ananda de Araújo Trindade|ananda-art|
-|Eros Tepes Santana|Tepes69|
-|Rafaela dos Santos Brito|rafaeladsbrito15-pixel|
+## Bibliotecas
+| Biblioteca | Versão | Para quê | Licença |
+|---|---|---|---|
+| dayjs | ^1.11.23 | data e hora do pedido em português | MIT |
+
+## npm audit
+Rodado em 17/11/2026: `found 0 vulnerabilities`.
 
 ## Como rodar
 1. Instale o Node.js 24 e confira com `node -v`.
@@ -30,34 +31,32 @@ Na pasta do repositório:
     npm test                     # confere as regras e o cardápio
     node src/pedido-agora.js     # um pedido com a hora de agora
 
-## Situação
-| Sprint | Nome | Status | Scrum Master |
-|---|---|---|---|
-| 1 | Cardápio no ar | Concluída em 04/11/2026 | Eros Tepes |
-| 2 | Lógica e Integração | 05/11/2026 - em andamento | Ananda de Araújo |
-
-## Como contribuir
-1. Atualize a main: `git switch main` e `git pull`.
-2. Crie uma branch: `git switch -c feat/nome-curto` (ou `fix/nome-curto`).
-3. Faça commits no formato `tipo: descrição` (feat, fix, docs, refactor, test, chore).
-4. Envie a branch: `git push -u origin feat/nome-curto`.
-5. Abra um pull request e peça a revisão de um colega.
-6. Depois da aprovação, faça o merge e apague a branch.
-
-## Bibliotecas
-| Biblioteca | Versão | Para quê | Licença |
-|---|---|---|---|
-| dayjs | ^1.11.23 | data e hora do pedido em português | MIT |
-
-## npm audit
-Rodado em 17/11/2026: `found 0 vulnerabilities`.
-
 ## Pedidos em arquivo
 Os pedidos ficam em data/pedidos.json (fora do Git: cada máquina tem os seus).
 
     node src/salvar-pedido.js    # grava um pedido novo, com o próximo número
     node src/listar-pedidos.js   # mostra os pedidos gravados
     node src/relatorios/exportarCsv.js   # gera data/relatorio-pedidos.csv para abrir no Excel
+
+## Banco de dados (PostgreSQL)
+
+**Para testar sem instalar nada:** acesse [db-fiddle.com](https://www.db-fiddle.com/) e selecione **PostgreSQL 17**. Cole o conteúdo de `db/schema.sql` e, embaixo, o de `db/seed.sql` no painel *Schema SQL*. Coloque as consultas de `db/consultas.sql` no painel *Query SQL* e clique em **Run**.
+
+**Na máquina (requer PostgreSQL 16 ou mais novo e pgAdmin 4):**
+
+1. No pgAdmin: `Databases > Create > Database`, com o nome `delivery`.
+2. Clique com o botão direito em `delivery > Query Tool > Open File > db/schema.sql` e aperte `F5`.
+3. Vá em `Open File > db/seed.sql` e aperte `F5`.
+4. Para conferir, abra `db/consultas.sql` e execute uma consulta por vez.
+   *(Para recomeçar do zero, rode o `schema.sql` e o `seed.sql` novamente.)*
+
+Pelo **psql** (SQL Shell, no Windows, usando `/` nas barras do caminho):
+
+```sql
+\c delivery
+\i 'D:/projetos/delivery-baiano-e9/db/schema.sql'
+\i 'D:/projetos/delivery-baiano-e9/db/seed.sql'
+```
 
 ## Testes manuais (Aula 14)
 | # | O que fiz | Esperado | Deu certo? |
@@ -68,17 +67,24 @@ Os pedidos ficam em data/pedidos.json (fora do Git: cada máquina tem os seus).
 | 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no arquivo, #1 e #2 | Sim |
 | 5 | Busquei o pedido 99 | O pedido 99 não existe | Sim |
 
-## Banco de dados (PostgreSQL)
-Para testar sem instalar nada: db-fiddle.com, Database PostgreSQL 17.
-Cole o `db/schema.sql` e, embaixo, o `db/seed.sql` no painel Schema SQL,
-as consultas do `db/consultas.sql` no Query SQL, e clique em Run.
-Na máquina, precisa do PostgreSQL 16 ou mais novo e do pgAdmin 4.
-1. No pgAdmin: Databases > Create > Database, nome `delivery`.
-2. Botão direito no `delivery` > Query Tool > Open File > `db/schema.sql` > F5.
-3. Open File > `db/seed.sql` > F5.
-4. Para conferir: `db/consultas.sql`, uma consulta por vez.
-Para recomeçar do zero, rode o `schema.sql` e o `seed.sql` de novo.
-Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
-\c delivery
-\i 'D:/projetos/delivery-baiano-e9/db/schema.sql'
-\i 'D:/projetos/delivery-baiano-e9/db/seed.sql'
+## Situação
+| Sprint | Nome | Status | Scrum Master |
+|---|---|---|---|
+| 1 | Cardápio no ar | Concluída em 04/11/2026 | Eros Tepes |
+| 2 | Lógica e Integração | 05/11/2026 - em andamento | Ananda de Araújo |
+| 3 | Banco de dados e Segurança | 30/11/2026 - em andamento | Rafaela Brito |
+
+## Como contribuir
+1. Atualize a main: `git switch main` e `git pull`.
+2. Crie uma branch: `git switch -c feat/nome-curto` (ou `fix/nome-curto`).
+3. Faça commits no formato `tipo: descrição` (feat, fix, docs, refactor, test, chore).
+4. Envie a branch: `git push -u origin feat/nome-curto`.
+5. Abra um pull request e peça a revisão de um colega.
+6. Depois da aprovação, faça o merge e apague a branch.
+
+## Integrantes
+| Nome | Usuário no GitHub |
+|---|---|
+|Ananda de Araújo Trindade|[@ananda-art](https://github.com/ananda-art)|
+|Eros Tepes Santana|[@Tepes69](https://github.com/Tepes69)|
+|Rafaela dos Santos Brito|[@rafaeladsbrito15-pixel](https://github.com/rafaeladsbrito15-pixel)|
