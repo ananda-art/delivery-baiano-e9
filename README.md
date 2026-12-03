@@ -88,3 +88,11 @@ Pelo **psql** (SQL Shell, no Windows, usando `/` nas barras do caminho):
 |Ananda de Araújo Trindade|[@ananda-art](https://github.com/ananda-art)|
 |Eros Tepes Santana|[@Tepes69](https://github.com/Tepes69)|
 |Rafaela dos Santos Brito|[@rafaeladsbrito15-pixel](https://github.com/rafaeladsbrito15-pixel)|
+
+## Configuração (.env)
+O segredo que assina o token do login fica no `.env`, que não vai para o Git.
+Na primeira vez, em cada máquina, na pasta do repositório:
+cp .env.example .env
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+Cole o resultado no `JWT_SEGREDO` do `.env`. Sem o `.env`, o servidor não liga e avisa o
+que falta.
