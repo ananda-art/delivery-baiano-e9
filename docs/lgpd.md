@@ -27,17 +27,16 @@ Concordamos que todos os dados da tabela são necessários, porém Depois de mui
 - Conta da cozinha e da admin: essas contas são criadas pelo terminal e ficam sem consentimento (`null`), porque para quem trabalha no Delivery a base legal é o contrato de trabalho e não o consentimento.
 
 ## 6. Excluir a conta
-(o que é apagado, o que fica e por quê; o que acontece com o login e com
-os pedidos; quanto tempo isso leva)
+Apaga as informações de login e mantém apenas dia e hora que foi feito o pedido, bairro, qual item foi pedido, quantidade e valor. Ao solicitar a exclusão de conta, os dados pessoais do titular devem ser excluídos, porém, por obrigação legal é necessário manter as informações do item pedido para controle fiscal.
 
 ## 7. Auditoria
 | Campo | Exemplo | Por que guardar |
 |---|---|---|
-| em | | |
-| usuarioId | | |
-| caminho | | |
-| status | | |
-| ip | | |
-O que nunca entra na auditoria:
-Quem pode ler:
-Por quanto tempo fica:
+| em | "2026-12-04T12:30:02Z" | Para identificar quando foi feito os pedidos |
+| usuarioId | "user_2456" | Para saber a qual usuário se refere aquele pedido |
+| caminho | "post/pedidos/10" | Para identificar para onde estão indo estas informações  |
+| status | "200" | Para mostrar que esse item foi criado |
+| ip | "000.00.000.0" | Para certificar de que era o próprio usuário acessando |
+O que nunca entra na auditoria: Dados pessoais e dados sensíveis 
+Quem pode ler: Controlador e operador.
+Por quanto tempo fica: Até período previsto nos termos de aceite.
