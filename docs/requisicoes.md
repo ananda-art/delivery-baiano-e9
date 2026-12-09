@@ -28,3 +28,16 @@ curl -i -X PATCH localhost:3000/pedidos/1/status \
 -H "Content-Type: application/json" \
 -d '{"status":"saiu para entrega"}'
 ```
+
+## Login (Aula 24)
+
+| # | Requisição | Esperado | Deu certo? |
+|---|---|---|---|
+| L1 | POST /auth/cadastro com Joana, senha acaraje123 | 201, perfil cliente, sem senha | Sim |
+| L2 | o mesmo cadastro de novo | 400, e-mail já cadastrado | Sim |
+| L3 | cadastro com "perfil": "admin" no corpo | 201, perfil cliente | Sim |
+| L4 | cadastro com a senha 123 | 400, pelo menos 8 caracteres |Sim|
+| L5 | POST /auth/login com a senha certa | 200, token | Sim |
+| L6 | POST /auth/login com a senha errada | 401, e-mail ou senha inválidos | Sim |
+| L7 | GET /auth/eu sem token | 401, faça login para continuar | Sim |
+| L8 | GET /auth/eu com o token | 200, Joana sem a senha | Sim |
