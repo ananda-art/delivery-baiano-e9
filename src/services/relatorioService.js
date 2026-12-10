@@ -33,7 +33,7 @@ export function gerarCsv(pedidos) {
         ];
         linhas.push(colunas.map(campo).join(";"));
     }
-    return "" + linhas.join("\n") + "\n"; // o faz o Excel ler os acentos
+    return "\uFEFF" + linhas.join("\n") + "\n"; // o faz o Excel ler os acentos
 }
 
 // Todos os pedidos gravados, já em CSV
