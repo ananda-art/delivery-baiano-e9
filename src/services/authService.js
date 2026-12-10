@@ -3,6 +3,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import * as repositorio from "../repositories/usuarioPgRepository.js";
+import * as pedidoRepositorio from "../repositories/pedidoArquivoRepository.js";
 import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 
@@ -81,6 +82,19 @@ export async function buscarUsuario(id) {
   if (!usuario) {
     throw new ErroNaoAutenticado("usuário não existe mais");
   }
+  if (!usuario || usuario.removidoEm) {
+    throw new ErroNaoAutenticado("usuário não existe mais");
+  }
 
   return semSenha(usuario);
+}
+
+// LGPD: o cliente exclui a própria conta. Os dados pessoais somem;
+// os pedidos ficam, sem o nome, para as contas do mês
+export async function excluirConta(id) {
+  await buscarUsuario(id); // conta que não existe ou já foi excluída: 401
+  await repositorio.anonimizar(id);
+  const pedidosAnonimizados = await pedidoRepositorio.anonimizarCliente(id);
+  return { mensagem: "conta excluída: seus dados pessoais foram apagados",
+  pedidosAnonimizados };
 }
