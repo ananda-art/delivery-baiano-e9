@@ -14,7 +14,7 @@ class Produto {
         this.ativo = ativo;
     }
 
-// true se está no cardápio hoje e tem a quantidade pedida
+    // true se está no cardápio hoje e tem a quantidade pedida
     temEstoque(qtd) {
         return this.ativo && this.estoque >= qtd;
     }

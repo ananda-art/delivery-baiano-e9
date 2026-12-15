@@ -13,12 +13,12 @@ async function tentar(descricao, acao) {
         console.log(`${descricao}: ok`);
     } catch (erro) {
         if (erro instanceof ErroValidacao) {
-        console.log(`${descricao}: recusado, ${erro.message}`);
+            console.log(`${descricao}: recusado, ${erro.message}`);
         } else if (erro instanceof ErroNaoEncontrado) {
-        console.log(`${descricao}: não encontrado, ${erro.message}`);
+            console.log(`${descricao}: não encontrado, ${erro.message}`);
         } else {
-        console.error(`${descricao}: erro inesperado`);
-        throw erro;
+            console.error(`${descricao}: erro inesperado`);
+            throw erro;
         }
     }
 }

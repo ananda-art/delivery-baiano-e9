@@ -58,7 +58,7 @@ export async function listarDoCliente(usuarioId) {
 export async function listarFila() {
     const pedidos = await repositorio.listar();
     return pedidos.filter((pedido) => pedido.status !== "entregue" && pedido.status !==
-"cancelado");
+        "cancelado");
 }
 
 // A cozinha muda só o status

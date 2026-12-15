@@ -17,6 +17,6 @@ export async function eu(req, res) {
 }
 // DELETE /auth/conta - o cliente logado exclui a própria conta
 export async function excluirConta(req, res) {
-const resposta = await servico.excluirConta(req.usuario.id);
-res.json(resposta);
+    const resposta = await servico.excluirConta(req.usuario.id);
+    res.json(resposta);
 }

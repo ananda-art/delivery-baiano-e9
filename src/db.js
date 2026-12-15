@@ -4,13 +4,13 @@ import pg from "pg";
 
 try {
     process.loadEnvFile(); // lê o .env da pasta onde o node foi rodado
-    } catch (erro) {
+} catch (erro) {
     if (erro.code !== "ENOENT") throw erro; // sem .env: segue com o ambiente, como no servidor
-    }
+}
 
-    if (!process.env.DATABASE_URL) {
-        throw new Error("falta o DATABASE_URL no .env: copie a URI do Session pooler do Supabase");
-    }
+if (!process.env.DATABASE_URL) {
+    throw new Error("falta o DATABASE_URL no .env: copie a URI do Session pooler do Supabase");
+}
 
 
 // O Pool guarda algumas conexões abertas e empresta uma para cada consulta
@@ -18,7 +18,7 @@ const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false }, // o Supabase só aceita conexão criptografada
     connectionTimeoutMillis: 10000, // 10 s sem resposta: desiste e mostra o erro
-    });
+});
 
 // Se a conexão cair, avisa no terminal em vez de derrubar o servidor
 pool.on("error", (erro) => {

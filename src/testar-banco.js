@@ -9,7 +9,7 @@ try {
     );
     console.log("tabelas:", tabelas.rows.map((t) => t.table_name).join(", ") || "nenhuma");
 } catch (erro) {
-        console.log("não conectou:", erro.message || erro.code);
+    console.log("não conectou:", erro.message || erro.code);
 } finally {
-        await pool.end();
+    await pool.end();
 }

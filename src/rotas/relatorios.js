@@ -7,6 +7,6 @@ import { autorizar } from "../middlewares/autorizar.js";
 const rotas = Router();
 
 rotas.get("/relatorios/pedidos.csv", autenticar, autorizar("admin"),
-controller.pedidosCsv);
+    controller.pedidosCsv);
 
 export default rotas;
