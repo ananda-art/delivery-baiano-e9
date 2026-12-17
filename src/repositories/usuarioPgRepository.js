@@ -4,21 +4,21 @@ import pool from "../db.js";
 
 // A linha do banco (nome_com_underline) vira o objeto que a API já usa (camelCase)
 function paraUsuario(linha) {
-if (!linha) {
-    return undefined;
-}
+    if (!linha) {
+        return undefined;
+    }
 
-return {
-    id: linha.id,
-    nome: linha.nome,
-    email: linha.email,
-    telefone: linha.telefone,
-    senhaHash: linha.senha_hash,
-    perfil: linha.perfil,
-    consentimento: linha.consentimento,
-    criadoEm: linha.criado_em,
-    removidoEm: linha.removido_em,
-};
+    return {
+        id: linha.id,
+        nome: linha.nome,
+        email: linha.email,
+        telefone: linha.telefone,
+        senhaHash: linha.senha_hash,
+        perfil: linha.perfil,
+        consentimento: linha.consentimento,
+        criadoEm: linha.criado_em,
+        removidoEm: linha.removido_em,
+    };
 }
 
 // Todos os usuários, pelo id

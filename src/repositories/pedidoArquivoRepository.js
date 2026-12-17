@@ -9,13 +9,13 @@ const ARQUIVO = path.join(PASTA, "pedidos.json");
 // Todos os pedidos gravados; se o arquivo ainda não existe, lista vazia
 export async function listar() {
     try {
-    const texto = await readFile(ARQUIVO, "utf-8");
-    return JSON.parse(texto);
-} catch (erro) {
-    if (erro.code === "ENOENT") {
-        return [];
-    }
-    throw erro;
+        const texto = await readFile(ARQUIVO, "utf-8");
+        return JSON.parse(texto);
+    } catch (erro) {
+        if (erro.code === "ENOENT") {
+            return [];
+        }
+        throw erro;
     }
 }
 
@@ -45,9 +45,9 @@ export async function atualizarStatus(id, status) {
     const pedidos = await listar();
     const pedido = pedidos.find((p) => p.id === id);
     if (!pedido) {
-    return undefined;
-}
-pedido.status = status;
+        return undefined;
+    }
+    pedido.status = status;
     await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
     return pedido;
 }
@@ -55,13 +55,13 @@ pedido.status = status;
 // LGPD: tira o nome do cliente dos pedidos da conta. Valores, itens e bairro
 // ficam, porque a contadora precisa deles. Devolve quantos pedidos mudaram
 export async function anonimizarCliente(usuarioId) {
-const pedidos = await listar();
-const daConta = pedidos.filter((pedido) => pedido.usuarioId === usuarioId);
-for (const pedido of daConta) {
-pedido.cliente = "Cliente removido";
-}
-if (daConta.length > 0) {
-await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
-}
-return daConta.length;
+    const pedidos = await listar();
+    const daConta = pedidos.filter((pedido) => pedido.usuarioId === usuarioId);
+    for (const pedido of daConta) {
+        pedido.cliente = "Cliente removido";
+    }
+    if (daConta.length > 0) {
+        await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
+    }
+    return daConta.length;
 }

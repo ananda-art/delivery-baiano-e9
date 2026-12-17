@@ -70,10 +70,10 @@ export function validarPedido(req, res, next) {
         throw new ErroValidacao("o pedido precisa de 1 a 20 itens");
     }
     for (const item of itens) {
-    if (!Number.isInteger(item?.id) || !Number.isInteger(item?.qtd) || item.qtd < 1 ||
-    item.qtd > 50) {
-        throw new ErroValidacao("cada item precisa de id e qtd inteiros, qtd de 1 a 50");
-    }
+        if (!Number.isInteger(item?.id) || !Number.isInteger(item?.qtd) || item.qtd < 1 ||
+            item.qtd > 50) {
+            throw new ErroValidacao("cada item precisa de id e qtd inteiros, qtd de 1 a 50");
+        }
     }
     req.body = { cliente, bairro, hora, itens: itens.map(({ id, qtd }) => ({ id, qtd })) };
     next();

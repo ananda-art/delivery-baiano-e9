@@ -6,8 +6,8 @@ function campo(valor) {
     const texto = String(valor ?? "");
     if (texto.includes(";") || texto.includes('"') || texto.includes("\n")) {
         return `"${texto.replaceAll('"', '""')}"`;
-}
-return texto;
+    }
+    return texto;
 }
 
 // 2026-11-18T11:40:00.000Z vira 18/11/2026 08:40

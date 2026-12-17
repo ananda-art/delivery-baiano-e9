@@ -6,10 +6,10 @@ const CARDAPIO = await lerCardapioCsv(path.join(import.meta.dirname, "cardapio.c
 
 // Devolve o produto com esse id, ou undefined se não existir
 function buscarProduto(id) {
-return CARDAPIO.find((produto) => produto.id === id);
+    return CARDAPIO.find((produto) => produto.id === id);
 }
 // Devolve só os produtos ativos hoje
 function listarAtivos() {
-return CARDAPIO.filter((produto) => produto.ativo);
+    return CARDAPIO.filter((produto) => produto.ativo);
 }
 export { CARDAPIO, buscarProduto, listarAtivos };
