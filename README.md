@@ -96,13 +96,17 @@ Pelo **psql** (SQL Shell, no Windows, usando `/` nas barras do caminho):
 | 4 | Fechei o terminal, abri outro e rodei `node src/listar-pedidos.js` | `2 pedido(s) no arquivo`, #1 e #2 | Sim |
 | 5 | Busquei o pedido 99 | `O pedido 99 não existe` | Sim |
 
-## Bibliotecas e segurança
+## Bibliotecas
 
 | Biblioteca | Versão | Para quê | Licença |
 |---|---|---|---|
-| `dayjs` | `^1.11.23` | Data e hora do pedido em português | MIT |
+| express | 5.3.0 | o servidor HTTP e as rotas | MIT |
+| pg | 8.23.1 | a conexão com o PostgreSQL | MIT |
+| bcryptjs | 3.0.3 | o hash da senha | BSD-3-Clause |
+| jsonwebtoken | 9.0.3 | o token do login | MIT |
+| dayjs | 1.11.23 | data e hora do pedido em português | MIT |
 
-**Auditoria (`npm audit`):** rodado em 17/11/2026 — `found 0 vulnerabilities`.
+**Auditoria (`npm audit`):** rodado em 18/12/2026 — `found 0 vulnerabilities`.
 
 ## Situação
 
